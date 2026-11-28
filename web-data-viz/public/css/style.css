@@ -13,7 +13,7 @@ body {
   flex-direction: column;
 }
 
-/* ===== Faixa superior ===== */
+
 .topbar {
   display: flex;
   justify-content: space-between;
@@ -45,7 +45,7 @@ body {
   color: #ffffff;
 }
 
-/* ===== Conteúdo central ===== */
+
 .conteudo {
   flex: 1;
   display: flex;
@@ -54,13 +54,13 @@ body {
   padding: 40px 20px;
 }
 
-/* ===== Logo como link ===== */
+
 a.logo {
   color: #d4af37;
   text-decoration: none;
 }
 
-/* ===== Formulários (login e cadastro) ===== */
+
 .form-card {
   width: 100%;
   max-width: 420px;
@@ -149,7 +149,7 @@ a.logo {
   font-weight: 600;
 }
 
-/* ===== Rodapé ===== */
+
 .rodape {
   background-color: #1a1a1a;
   color: #d4af37;
@@ -169,7 +169,7 @@ a.logo {
   color: #8c8c8c;
 }
 
-/* ===== Discografia ===== */
+
 .conteudo-lista {
   flex-direction: column;
   justify-content: flex-start;
@@ -239,7 +239,7 @@ a.logo {
   margin-bottom: 8px;
 }
 
-/* ===== Links da discografia ===== */
+
 .album-capa:hover {
   transform: scale(1.03);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
@@ -255,7 +255,6 @@ a.logo {
   text-decoration: underline;
 }
 
-/* ===== Página de avaliação ===== */
 .form-card textarea {
   resize: vertical;
 }
@@ -288,7 +287,6 @@ a.logo {
   text-transform: uppercase;
 }
 
-/* ===== Home ===== */
 .conteudo.home {
   flex-direction: column;
   justify-content: flex-start;
@@ -366,7 +364,6 @@ a.logo {
   transform: translateY(-2px);
 }
 
-/* 4 destaques alternando esquerda / direita */
 .destaques {
   display: flex;
   flex-direction: column;
@@ -413,7 +410,6 @@ a.logo {
   width: 100%;
 }
 
-/* ===== Dashboard ===== */
 .conteudo.dash {
   flex-direction: column;
   justify-content: flex-start;
@@ -543,7 +539,7 @@ a.logo {
   color: #555555;
 }
 
-/* ===== Responsivo ===== */
+
 @media (max-width: 768px) {
   .topbar {
     flex-direction: column;
@@ -601,7 +597,7 @@ a.logo {
   }
 }
 
-/* ===== Quiz ===== */
+
 .quiz-conteudo {
   align-items: flex-start;
   padding-top: 48px;
