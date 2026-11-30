@@ -1,80 +1,74 @@
-# MJ Rewind — Site Inicial
+![alt text](image.png)
 
-## Contextualização
-A indústria da música segue como um dos principais pilares do entretenimento global. Nesse cenário, Michael Jackson ocupa posição central por sua inovação artística, impacto cultural e legado histórico — com destaque para *Thriller* (1982), reconhecido como o álbum mais vendido de todos os tempos.
+# MJRewind
 
-Este projeto nasce para valorizar essa importância, aproximando o público (especialmente a geração Z) da discografia de Michael Jackson por meio de uma experiência de avaliação, comentário e registro de músicas favoritas.
+Plataforma web para fãs de Michael Jackson, com fluxo de **cadastro/login**, avaliação de álbuns e visualização de dados em dashboard.
 
-## Objetivo do projeto
-Criar uma plataforma em que o usuário possa:
-- se cadastrar e autenticar;
-- acessar a discografia principal de Michael Jackson (fase com controle criativo);
-- avaliar álbuns;
-- registrar comentários e música favorita;
-- acompanhar estatísticas em dashboard.
+## Fluxo principal do site (Cadastro e Login)
 
-## Funcionalidades principais
-- **Home (antes do login)** com apresentação do tema.
-- **Página “Minha História”** com contexto pessoal do projeto.
-- **Cadastro/Login** com validações.
-- **Discografia** com os álbuns:
-  - Off the Wall (1979)
-  - Thriller (1982)
-  - Bad (1987)
-  - Dangerous (1991)
-  - HIStory (1995)
-  - Blood on the Dance Floor (1997)
-  - Invincible (2001)
-- **Tela de avaliação por álbum**, contendo:
-  - nota (0 a 10),
-  - comentário breve,
-  - música favorita.
-- **Dashboard interativa** com:
-  - KPIs (álbum mais avaliado, total de avaliações e nota consolidada),
-  - gráfico de barras por quantidade de avaliações,
-  - últimas 3 avaliações.
+### 1) Acesse a Home
+- Página inicial: `web-data-viz/public/index.html`
+- Pelo menu, o usuário pode ir para **Cadastro** ou **Login**.
 
-## Escopo
-Inclui:
-- fluxo completo de autenticação e navegação entre páginas;
-- avaliação individual por álbum;
-- consolidação e visualização de dados na dashboard.
+### 2) Cadastro de usuário
+- Página: `web-data-viz/public/cadastro.html`
+- Campos obrigatórios:
+  - Email
+  - Senha
+  - Confirmar senha
+- Validações aplicadas na tela:
+  - todos os campos preenchidos;
+  - email com `@`;
+  - senha com pelo menos 8 caracteres;
+  - confirmação de senha igual;
+  - bloqueio de email já cadastrado.
+- Envio para API:
+  - `POST /usuarios/cadastrar`
+- Em caso de sucesso:
+  - mostra mensagem de sucesso;
+  - redireciona para `login.html`.
 
-Não inclui (nesta fase):
-- catálogo completo pós-2001;
-- recursos sociais avançados (seguir usuários, curtidas, etc.).
+### 3) Login de usuário
+- Página: `web-data-viz/public/login.html`
+- Campos obrigatórios:
+  - Email
+  - Senha
+- Validações aplicadas na tela:
+  - campos preenchidos;
+  - email com `@`.
+- Envio para API:
+  - `POST /usuarios/autenticar`
+- Em caso de sucesso:
+  - salva dados no `sessionStorage` (`ID_USUARIO`, `EMAIL_USUARIO`, `NOME_USUARIO`);
+  - redireciona para `indexLog.html`.
 
-## Requisitos e premissas
-- Conexão com internet.
-- Interesse em música.
-- Leitura e escrita para preenchimento das avaliações.
-- Usuário com conhecimento básico sobre Michael Jackson (recomendado).
+### 4) Navegação após login
+- O usuário autenticado segue para:
+  - Discografia (`discografia.html`);
+  - páginas de avaliação dos álbuns;
+  - Dashboard (`dashboard.html`) com estatísticas.
 
-## Regras de negócio
-- Campos de cadastro/login obrigatórios e validados.
-- Campos de avaliação obrigatórios e validados.
-- Cada álbum possui página própria de avaliação.
-- O sistema deve exibir alertas para entradas vazias ou inválidas.
+---
 
-## Relacionamento com ODS (ONU)
-O projeto se conecta a:
-- **Saúde e bem-estar**: incentivo à imersão musical.
-- **Redução das desigualdades**: reflexão sobre temas sociais presentes em álbuns como *Dangerous* e *HIStory*.
+## Funcionalidades do projeto
+- Cadastro e autenticação de usuários;
+- Avaliação de álbuns (nota, comentário e música favorita);
+- Dashboard com indicadores e gráfico de avaliações;
+- Histórico das últimas avaliações dos álbuns conforme a seção
+ Discografia
 
-## Modelagem lógica (resumo)
-Entidades principais:
-- `usuario`
-- `album`
-- `avaliacao`
+## Estrutura principal
+- Front-end: `web-data-viz/public`
+- Back-end (Node/Express): `web-data-viz/src`
+- Banco e scripts SQL: `web-data-viz/src/database`
 
-Relacionamentos:
-- um usuário pode realizar várias avaliações;
-- um álbum pode receber várias avaliações;
-- cada avaliação associa um usuário a um álbum.
-
-## Estrutura de documentação
-- `siteinicial/Documentação/A importância de Michael Jackson para a indústria da música.pdf`
-- este `README.md` (resumo funcional e contextual do projeto)
+## Como executar (resumo)
+1. Entre em `web-data-viz/`
+2. Instale dependências:
+   - `npm i`
+3. Configure banco e variáveis de ambiente (`.env` / `.env.dev`)
+4. Rode:
+   - `npm start`
 
 ## Autor
 - **Miguel Perez Vargas**
