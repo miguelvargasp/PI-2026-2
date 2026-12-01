@@ -80,3 +80,42 @@ Resultado:
   - regras de negócio;
   - relação com ODS;
   - resumo da modelagem lógica e estrutura de documentação.
+
+14. `Crie dois documentos .md , em que um mostra instruções e passo a passo de como é a rota dos dados do cadastro e  login, e o outro das avaliações para a dashboard.
+
+Conforme o caminho public, /src/routes, /src/controllers, /src/database/config.js.
+
+Armazane-os em /web-data=viz/DOCUMENTOS_DE_APOIO`
+
+Resultado:
+- Documento criado: `/web-data-viz/DOCUMENTOS_DE_APOIO/PASSO_A_PASSO_ROTA_DADOS_CADASTRO_LOGIN.md`
+- Documento criado: `/web-data-viz/DOCUMENTOS_DE_APOIO/PASSO_A_PASSO_ROTA_DADOS_AVALIACOES_DASHBOARD.md`
+- Ambos com fluxo ponta a ponta (front → rota → controller → model → banco → resposta).
+
+15. `porque em /web-data-viz/public/minha-historia.html ao dar npm start, não consigo visualizar essa imagem jpeg que eu coloquei, apenas funciona quando eu copio e colo no navegador?`
+
+Resultado:
+- Causa identificada: caminho da imagem estava incorreto (`../public/...`) para app com `express.static("public")`.
+- Orientação passada para usar caminho público correto (`/img/MiguelMusica.jpeg`).
+
+16. `pode ser`
+
+Resultado:
+- Arquivo atualizado: `/web-data-viz/public/minha-historia.html`
+- Alteração aplicada no `src` da imagem:
+  - de `../public/img/MiguelMusica.jpeg`
+  - para `/img/MiguelMusica.jpeg`
+
+17. `Reelabore o README.md para que tenha uma aparência de README, mostrando mais o passo a passo do site do cadastro/login.
+No início coloque a logo do site MJRewind em png`
+
+Resultado:
+- Arquivo atualizado: `/README.md`
+- Melhorias aplicadas:
+  - estrutura em formato de README (visão geral + seções objetivas);
+  - passo a passo do fluxo de **Cadastro** e **Login**;
+  - resumo de funcionalidades e execução do projeto.
+- Logo PNG adicionada no topo do README com referência para:
+  - `/web-data-viz/public/assets/icon/favicon2.png`
+
+18. `atualize o diario-prompts com base neste chat`
