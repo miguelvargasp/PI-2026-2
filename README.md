@@ -54,8 +54,7 @@ Plataforma web para fãs de Michael Jackson, com fluxo de **cadastro/login**, av
 - Cadastro e autenticação de usuários;
 - Avaliação de álbuns (nota, comentário e música favorita);
 - Dashboard com indicadores e gráfico de avaliações;
-- Histórico das últimas avaliações dos álbuns conforme a seção
- Discografia
+- Histórico das últimas avaliações dos álbuns conforme a Discografia
 
 ## Estrutura principal
 - Front-end: `web-data-viz/public`
