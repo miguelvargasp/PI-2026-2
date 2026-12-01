@@ -41,3 +41,20 @@ INSERT INTO album (titulo, faixas, ano_lancamento) VALUES
 ('HIStory', 15, '1995'),
 ('Blood on the Dance Floor', 13, '1997'),
 ('Invincible', 16, '2001');
+
+SELECT id_usuario AS id, email
+  FROM usuario;
+
+SELECT
+  COUNT(*) AS totalAvaliacoes,
+  ROUND(AVG(nota), 1) AS notaMediaGeral
+    FROM avaliacao;
+
+SELECT
+  a.titulo AS album,
+  COUNT(av.id_avaliacao) AS quantidade
+  FROM album a
+  LEFT JOIN avaliacao av ON av.fk_album = a.id_album
+    GROUP BY a.id_album, a.titulo
+      ORDER BY a.ano_lancamento;
+
